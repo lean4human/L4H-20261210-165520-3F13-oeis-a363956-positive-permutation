@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165520-3F13-oeis-a363956-positive-permutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_k$ be the $k$th prime in increasing order, starting with $p_1=2$. For a positive integer $m$, let $\\omega(m)$ be the number of distinct prime divisors of $m$. Set $a(1)=1$ and $a(2)=2$. For every $n\\ge 3$, let $a(n)$ be the least positive multiple of $p_{\\omega(a(n-1))}$ that does not belong to $\\{a(1),\\ldots,a(n-1)\\}$.\n\nIs the resulting sequence a permutation of the positive integers? In other words, for each positive integer $m$, is there exactly one index $n\\ge 1$ such that $a(n)=m$?",
+          "title": "OEIS A363956 Permutation Conjecture",
+          "value": "The conjecture asks whether a greedy rule based on the preceding term’s distinct prime factors eventually reaches every positive integer."
+        },
+        "zh": {
+          "statement": "记 $p_k$ 为从小到大排列的第 $k$ 个质数，其中 $p_1=2$。对正整数 $m$，记 $\\omega(m)$ 为 $m$ 的不同质因数的个数。令 $a(1)=1$、$a(2)=2$。对每个 $n\\ge 3$，在 $p_{\\omega(a(n-1))}$ 的所有正倍数中，取未出现在 $\\{a(1),\\ldots,a(n-1)\\}$ 里的最小者作为 $a(n)$。\n\n所得数列是否为正整数的一个排列？也就是说，对每个正整数 $m$，是否恰有一个下标 $n\\ge 1$ 满足 $a(n)=m$？",
+          "title": "OEIS A363956 的正整数排列猜想",
+          "value": "这条猜想问的是，由前一项的不同质因数个数决定下一项的贪心数列，最终能否遍历所有正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "OEIS A363956, COMMENTS, first sentence (“The sequence is conjectured to be a permutation of the positive integers”). The heading and OFFSET give the rule and starting index. EXAMPLE confirms the distinct-prime-factor count and the one-based prime index.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon is the credited author of the OEIS entry, whose unsigned first comment records the conjecture. The Trureturing project proves positivity, injectivity on positive indices and occurrence of every positive integer for the same greedy sequence at the cited revision.",
+        "revision": "cff7524851d7879729f6b95db7e6068551437955",
+        "sha256": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377"
+      },
+      "state": "preparing",
+      "target_digest": "cf77e1aabc6fd6d310964f1671c74f221590385da8f5f5ccb820deb1342aa8d7"
+    }
+  }
 }
