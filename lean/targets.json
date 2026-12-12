@@ -24,6 +24,30 @@
           "value": "这条猜想问的是，由前一项的不同质因数个数决定下一项的贪心数列，最终能否遍历所有正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two positive indices give the two seeds. The step from the second to the third term first selects the prime two. The dummy value at zero lies outside the permutation domain.",
+        "correspondence": {
+          "conclusion": "The three conjuncts require a positive codomain, uniqueness of indices with an equal value, and attainment of each positive value.",
+          "correspondence": "Each state stores the latest tail value and all values through that index. The successor takes the minimum satisfying positivity, divisibility and exclusion from the history, then inserts that value.",
+          "definitions": "The heading specifies the least unused positive multiple. The worked example fixes both the count of distinct prime factors and the one-based enumeration of primes.",
+          "hypotheses": "The recurrence starts at the third term, with the first and second terms specified separately. The permutation ranges over all positive indices and positive values.",
+          "reviewer": "site-review-N22Vyp3Z9-INmMo5nLLaABEzjdo3KwMSMRCYTRDUCVc",
+          "scope": "The first comment sentence states the permutation conjecture and illustrates late prime occurrence. The second sentence raises an independent further-fixed-point question beyond the stated finite search.",
+          "source_statement": "The first sentence of the archived OEIS comments conjectures that the sequence with the recurrence in the heading permutes the positive integers."
+        },
+        "dependencies": "The target uses Mathlib for prime enumeration, distinct prime factors, finite sets and natural infima. The fixed Trureturing definitions and theorems establish the matching recurrence and its three permutation properties.",
+        "domains": "The sequence is a function on natural numbers with positivity guards on its mathematical domain and on the values demanded by surjectivity. The internal prime enumeration starts at zero.",
+        "evidence": {
+          "audit_sha256": "50ba7ff8737fe20dc4f0bfacc5451626b6437d222207b7499f75f2ecaaba46b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "badf69d89c6de184aafe3f306f806f4893e50e32f9c98c6dfbf21dbb1b0b29d3"
+        },
+        "nonvacuity": "Each selected divisor is a positive prime and the recorded history is finite. A positive multiple formed by multiplying the divisor by one more than the maximum used value exceeds that history.",
+        "preparer": "site-publication-cff7524851d7879729f6b95db7e6068551437955",
+        "reviewer": "site-review-N22Vyp3Z9-INmMo5nLLaABEzjdo3KwMSMRCYTRDUCVc",
+        "source_sha256": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377",
+        "target_digest": "cf77e1aabc6fd6d310964f1671c74f221590385da8f5f5ccb820deb1342aa8d7"
+      },
       "source": {
         "authors": [
           "Scott R. Shannon"
@@ -34,7 +58,7 @@
         "revision": "cff7524851d7879729f6b95db7e6068551437955",
         "sha256": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf77e1aabc6fd6d310964f1671c74f221590385da8f5f5ccb820deb1342aa8d7"
     }
   }
