@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest source ordinal selects two, and the example with two distinct factors selects three.",
+      "clause": "prime-enumeration",
+      "conclusion": "The prime divisor selected for the next term has exactly the one-based ordinal prescribed by the count.",
+      "definitions": "The natural enumeration lists the primes in increasing order with value two at index zero.",
+      "dependencies": "This uses the Mathlib natural prime enumeration and the subtraction of one in the successor state.",
+      "hypotheses": "The predecessor conversion is applied to the factor count of a preceding term of at least two, so its input ordinal is positive.",
+      "nonvacuity": "There are infinitely many primes, so the natural enumeration supplies a prime at each index used by the recursion.",
+      "quantifiers": "Each positive prime ordinal in the source is represented by its predecessor in the natural-number enumeration.",
+      "scope_and_credit": "The OEIS heading first specifies the selection rule and its worked example confirms the prime numbering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first call counts one prime divisor of two. The worked example counts two prime divisors of twelve.",
+      "clause": "distinct-factor-count",
+      "conclusion": "The count of the preceding term determines the prime ordinal, which is converted to a zero-based index.",
+      "definitions": "The scoped Mathlib omega counts each distinct prime divisor once, regardless of its exponent.",
+      "dependencies": "The count uses the Mathlib omega scope and the first projection of the previous state.",
+      "hypotheses": "The current tail value starts at two and succeeding choices are positive and exclude one because one remains in the history.",
+      "nonvacuity": "Every tail value is at least two and has a prime divisor, so every call uses a genuine positive ordinal.",
+      "quantifiers": "The factor count is defined on positive integers and is applied at every successor step to the current term.",
+      "scope_and_credit": "The worked example links the distinct-prime count in the original A363956 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sequence index two the tail offset is zero. The auxiliary sequence index zero is excluded by the positivity guards.",
+      "clause": "seeds-and-history",
+      "conclusion": "The initial state gives current value two and the used set consisting of both seed values.",
+      "definitions": "The sequence branch for index one yields one. Its index two reads the first projection of the initial state.",
+      "dependencies": "This uses the initial state pair, the first projection for the tail and the subtraction of two in the sequence definition.",
+      "hypotheses": "The source offset starts at one and the first use of the recurrence follows both specified seed terms.",
+      "nonvacuity": "The distinct positive seeds initialize a finite history and give a positive prime ordinal at the first successor step.",
+      "quantifiers": "The seeds refer to the first and second positive indices, and the state after them provides the base case for all later terms.",
+      "scope_and_credit": "The entry heading states both seed equalities and the fixed Trureturing seed theorem verifies them for the matching sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first step follows the seed two and takes four. At index ten the source example takes fifteen from the multiples of three.",
+      "clause": "greedy-step",
+      "conclusion": "The natural infimum gives the least eligible value, and the successor state records it as the current value and adds it to the history.",
+      "definitions": "The candidate set consists of strictly positive naturals divisible by the selected prime and absent from the finite used set.",
+      "dependencies": "The finite-set insertion propagates the history, and the natural infimum of the nonempty subset is its minimum.",
+      "hypotheses": "The preceding state supplies the divisor via its current term and supplies all preceding values through its used set.",
+      "nonvacuity": "A positive multiple of the divisor strictly above the maximum used value always exists because the used set is finite.",
+      "quantifiers": "Each natural state counter supplies the step for the sequence index three larger than that counter, covering all later indices.",
+      "scope_and_credit": "The OEIS heading specifies the complete rule. The fixed sequence characterization tracks the same history through each step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both seed terms are positive, and the later terms are drawn from the positive candidate set.",
+      "clause": "positive-codomain",
+      "conclusion": "The first conjunct makes the restriction of the sequence a function from the positive integers into the positive integers.",
+      "definitions": "The codomain of positive integers is represented by a strict lower bound on the natural-valued sequence.",
+      "dependencies": "The condition concerns the frozen sequence with its seeds and positive greedy choices. The fixed positivity theorem applies to its matching sequence.",
+      "hypotheses": "The guard implements the index convention of the source, which starts with the first positive integer.",
+      "nonvacuity": "There are positive input indices and the greedy step always has a positive candidate beyond the finite history.",
+      "quantifiers": "Every positive input index is subject to the strict positivity assertion for its output.",
+      "scope_and_credit": "The source's claim of a permutation of positive integers specifies the positive codomain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule compares values at either seed with all subsequent terms. The finite history used at each step already contains both seeds.",
+      "clause": "injectivity",
+      "conclusion": "Equal values force equal indices, which gives the uniqueness half of the source's exact-one wording.",
+      "definitions": "Together with positivity, the equality implication expresses at most one positive preimage for any positive value.",
+      "dependencies": "The fixed injectivity theorem uses the same two index guards and the same history-based sequence.",
+      "hypotheses": "Both index positivity guards are required before comparing values, and equality of the values is the antecedent.",
+      "nonvacuity": "Positive indices and values exist, starting with the seeds, so the uniqueness condition applies to the values the sequence attains.",
+      "quantifiers": "The second conjunct compares every ordered pair of positive indices whose sequence values are equal.",
+      "scope_and_credit": "The source permutation question entails this uniqueness condition, which is also supported by the least-unused rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed indices witness the values one and two, and the quantifier includes every larger positive integer.",
+      "clause": "surjectivity",
+      "conclusion": "Attainment gives the existence half of exact-one occurrence. The first two conjuncts give the codomain and uniqueness.",
+      "definitions": "Occurrence means equality of the frozen sequence value at the witness index with the requested value.",
+      "dependencies": "The fixed surjectivity declaration uses the same quantifier order and positivity guards with the matching sequence.",
+      "hypotheses": "The universal input value and its witness index need only satisfy the displayed positivity guards.",
+      "nonvacuity": "The domain of requested positive values is unbounded, so attainment requires a witness even for values absent from any given finite prefix.",
+      "quantifiers": "Each positive requested value has an existentially quantified positive witness index that may depend on that value.",
+      "scope_and_credit": "The first OEIS comment sentence gives the conjecture and the fixed Trureturing declaration proves its attainment condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "badf69d89c6de184aafe3f306f806f4893e50e32f9c98c6dfbf21dbb1b0b29d3",
+  "repository": "lean4human/L4H-20261210-165520-3F13-oeis-a363956-positive-permutation",
+  "reviewer_operation": "site-review-N22Vyp3Z9-INmMo5nLLaABEzjdo3KwMSMRCYTRDUCVc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The heading of OEIS A363956 specifies the initial values and the least-unused-positive-multiple recurrence. The offset gives the starting index and the worked example identifies the distinct-prime-factor count and one-based prime enumeration. The source anchors and frozen Lean fragments account for these definitions and the first comment sentence, whose permutation claim requires a positive codomain, uniqueness of positive preimages and attainment of every positive value. The second sentence records finite fixed-point observations and raises a separate existence question beyond that prefix.",
+  "source_digest": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377",
+  "target_id": "proposition"
+}

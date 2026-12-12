@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_k$ be the $k$th prime in increasing order, starting with $p_1=2$.",
+      "id": "prime-enumeration",
+      "lean_fragment": "noncomputable def a363956Prime (r : ℕ) : ℕ := Nat.nth Nat.Prime r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$, let $\\omega(m)$ be the number of distinct prime divisors of $m$.",
+      "id": "distinct-factor-count",
+      "lean_fragment": "let y := a363956Next (a363956Prime (ω (a363956State k).1 - 1)) (a363956State k).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(1)=1$ and $a(2)=2$.",
+      "id": "seeds-and-history",
+      "lean_fragment": "noncomputable def a363956State : ℕ → ℕ × Finset ℕ\n  | 0 => (2, {1, 2})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 3$, let $a(n)$ be the least positive multiple of $p_{\\omega(a(n-1))}$ that does not belong to $\\{a(1),\\ldots,a(n-1)\\}$.",
+      "id": "greedy-step",
+      "lean_fragment": "noncomputable def a363956Next (q : ℕ) (used : Finset ℕ) : ℕ :=\n  sInf {y | 0 < y ∧ y ∉ used ∧ q ∣ y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the resulting sequence a permutation of the positive integers?",
+      "id": "positive-codomain",
+      "lean_fragment": "(∀ n : ℕ, 0 < n → 0 < a363956Seq n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each positive integer $m$, is there exactly one index $n\\ge 1$ such that $a(n)=m$?",
+      "id": "injectivity",
+      "lean_fragment": "(∀ i j : ℕ, 0 < i → 0 < j → a363956Seq i = a363956Seq j → i = j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each positive integer $m$, is there exactly one index $n\\ge 1$ such that $a(n)=m$?",
+      "id": "surjectivity",
+      "lean_fragment": "(∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧ a363956Seq n = m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cff7524851d7879729f6b95db7e6068551437955",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the initial terms one and two and the subsequent greedy recursion. It expresses the conjecture as positivity of the terms, injectivity on positive indices, and attainment of every positive integer at a positive index.",
+      "credit": "The On-Line Encyclopedia of Integer Sequences credits Scott R. Shannon as the author of entry A363956 and dates the entry to June 29, 2023. Its unsigned first comment records the permutation conjecture. The cited Trureturing formalization proves the permutation claim for the same sequence.",
+      "motivation": "The number of distinct prime divisors of the preceding term selects a prime. Taking its least unused positive multiple at each step raises the question whether every positive integer appears exactly once.",
+      "statement": "Let $p_k$ be the $k$th prime in increasing order, starting with $p_1=2$. For a positive integer $m$, let $\\omega(m)$ be the number of distinct prime divisors of $m$. Set $a(1)=1$ and $a(2)=2$. For every $n\\ge 3$, let $a(n)$ be the least positive multiple of $p_{\\omega(a(n-1))}$ that does not belong to $\\{a(1),\\ldots,a(n-1)\\}$.\n\nIs the resulting sequence a permutation of the positive integers? In other words, for each positive integer $m$, is there exactly one index $n\\ge 1$ such that $a(n)=m$?",
+      "title": "OEIS A363956 Permutation Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化固定首两项为一和二，并定义后续的贪心递推。目标要求正下标处的项为正，正下标上的数列函数为单射，且每个正整数都在正下标处出现。",
+      "credit": "《整数数列在线百科全书》将 Scott R. Shannon 列为 A363956 条目作者，条目日期为二〇二三年六月二十九日。条目评论首句记载了排列猜想，该评论没有单独署名。所引 Trureturing 形式化证明了同一数列的排列命题。",
+      "motivation": "前一项的不同质因数个数决定所选质数。每一步取该质数尚未出现的最小正倍数，原条目由此问每个正整数是否恰好出现一次。",
+      "statement": "记 $p_k$ 为从小到大排列的第 $k$ 个质数，其中 $p_1=2$。对正整数 $m$，记 $\\omega(m)$ 为 $m$ 的不同质因数的个数。令 $a(1)=1$、$a(2)=2$。对每个 $n\\ge 3$，在 $p_{\\omega(a(n-1))}$ 的所有正倍数中，取未出现在 $\\{a(1),\\ldots,a(n-1)\\}$ 里的最小者作为 $a(n)$。\n\n所得数列是否为正整数的一个排列？也就是说，对每个正整数 $m$，是否恰有一个下标 $n\\ge 1$ 满足 $a(n)=m$？",
+      "title": "OEIS A363956 的正整数排列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165520-3F13-oeis-a363956-positive-permutation",
+  "review_scope": {
+    "boundary_cases": "The first two positive indices give the two seeds. The step from the second to the third term first selects the prime two. The dummy value at zero lies outside the permutation domain.",
+    "correspondence": {
+      "conclusion": "The three conjuncts require a positive codomain, uniqueness of indices with an equal value, and attainment of each positive value.",
+      "correspondence": "Each state stores the latest tail value and all values through that index. The successor takes the minimum satisfying positivity, divisibility and exclusion from the history, then inserts that value.",
+      "definitions": "The heading specifies the least unused positive multiple. The worked example fixes both the count of distinct prime factors and the one-based enumeration of primes.",
+      "hypotheses": "The recurrence starts at the third term, with the first and second terms specified separately. The permutation ranges over all positive indices and positive values.",
+      "reviewer": "site-review-N22Vyp3Z9-INmMo5nLLaABEzjdo3KwMSMRCYTRDUCVc",
+      "scope": "The first comment sentence states the permutation conjecture and illustrates late prime occurrence. The second sentence raises an independent further-fixed-point question beyond the stated finite search.",
+      "source_statement": "The first sentence of the archived OEIS comments conjectures that the sequence with the recurrence in the heading permutes the positive integers."
+    },
+    "dependencies": "The target uses Mathlib for prime enumeration, distinct prime factors, finite sets and natural infima. The fixed Trureturing definitions and theorems establish the matching recurrence and its three permutation properties.",
+    "domains": "The sequence is a function on natural numbers with positivity guards on its mathematical domain and on the values demanded by surjectivity. The internal prime enumeration starts at zero.",
+    "nonvacuity": "Each selected divisor is a positive prime and the recorded history is finite. A positive multiple formed by multiplying the divisor by one more than the maximum used value exceeds that history.",
+    "preparer": "site-publication-cff7524851d7879729f6b95db7e6068551437955",
+    "reviewer": "site-review-N22Vyp3Z9-INmMo5nLLaABEzjdo3KwMSMRCYTRDUCVc",
+    "source_sha256": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377",
+    "target_digest": "cf77e1aabc6fd6d310964f1671c74f221590385da8f5f5ccb820deb1342aa8d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "OEIS A363956, COMMENTS, first sentence (“The sequence is conjectured to be a permutation of the positive integers”). The heading and OFFSET give the rule and starting index. EXAMPLE confirms the distinct-prime-factor count and the one-based prime index.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon is the credited author of the OEIS entry, whose unsigned first comment records the conjecture. The Trureturing project proves positivity, injectivity on positive indices and occurrence of every positive integer for the same greedy sequence at the cited revision.",
+    "revision": "cff7524851d7879729f6b95db7e6068551437955",
+    "sha256": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377"
+  },
+  "source_digest": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377",
+  "sources": {
+    "README.md": {
+      "sha256": "f4025ab64dcd9fc13ec502362e039340701a8282a1997d29182183642471e377"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ArithmeticFunction.omega\n\n/-- Zero-based prime enumeration. -/\nnoncomputable def a363956Prime (r : ℕ) : ℕ := Nat.nth Nat.Prime r\n\n/-- Least positive multiple of q outside the finite set of used values. -/\nnoncomputable def a363956Next (q : ℕ) (used : Finset ℕ) : ℕ :=\n  sInf {y | 0 < y ∧ y ∉ used ∧ q ∣ y}\n\n/-- The current term and the used values, starting after both seeds. -/\nnoncomputable def a363956State : ℕ → ℕ × Finset ℕ\n  | 0 => (2, {1, 2})\n  | k + 1 =>\n      let y := a363956Next (a363956Prime (ω (a363956State k).1 - 1)) (a363956State k).2\n      (y, insert y (a363956State k).2)\n\nnoncomputable def a363956Tail (n : ℕ) : ℕ := (a363956State n).1\n\n/-- A363956 at positive indices, with a dummy value at index zero. -/\nnoncomputable def a363956Seq (n : ℕ) : ℕ := if n ≤ 1 then 1 else a363956Tail (n - 2)\n\n/-- The sequence is a bijection from the positive integers to themselves. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 0 < n → 0 < a363956Seq n) ∧\n  (∀ i j : ℕ, 0 < i → 0 < j → a363956Seq i = a363956Seq j → i = j) ∧\n  (∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧ a363956Seq n = m)\n",
+    "state": "preparing",
+    "target_digest": "cf77e1aabc6fd6d310964f1671c74f221590385da8f5f5ccb820deb1342aa8d7"
+  },
+  "target_id": "proposition"
+}
